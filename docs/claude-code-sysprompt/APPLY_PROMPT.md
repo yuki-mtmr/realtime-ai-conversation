@@ -1,6 +1,7 @@
 # 別PCへの適用指示(このPCの Claude Code に、この文書をそのまま渡す)
 
-このフォルダ(rollout)の CLAUDE.md と model-policy.md を、このPCのグローバル設定に適用してください。共有設定を書き換えるので、手順4の前に一度、私に確認を取ってください。
+このフォルダの CLAUDE.md と参照文書(model-policy.md・workflow-findings.md・prompts.md・antipatterns.md)を、このPCのグローバル設定に適用してください。共有設定を書き換えるので、手順4の前に一度、私に確認を取ってください。
+適用の前に README.md と workflow-findings.md を読み、何をなぜ変えるのかを3行で私に説明してください。
 
 1. 現状を測って報告する
    - ~/.claude/CLAUDE.md の行数と shasum
@@ -16,12 +17,12 @@
    - 違う場合は、新しい CLAUDE.md にない内容のうち、コードを読んでも分からない事実・このPC固有の事情・私の好みに当たる行を一覧にして、残すか私に確認する。勝手に捨てない
    - 新しい CLAUDE.md の中で、このPCに当てはまらない前提(例: zellij で複数の Claude を並行運用、承認の閾値 $5・30分)があれば、直し方を提案する
 4. 適用する(私の確認の後)
-   - rollout/CLAUDE.md を ~/.claude/CLAUDE.md に置く。手順3で残すと決めた行は追記する
-   - rollout/model-policy.md を ~/.claude/docs/model-policy.md に置く
+   - このフォルダの CLAUDE.md を ~/.claude/CLAUDE.md に置く。手順3で残すと決めた行は追記する
+   - model-policy.md・workflow-findings.md・prompts.md・antipatterns.md を ~/.claude/docs/ に置く(CLAUDE.md の1行が workflow-findings.md を指している)
    - settings.json からは skill-reminder の hook だけを削除し、ほかは変えない
    - paths: 指定のある rules(言語別など)はそのまま残す
 5. 検証して報告する
-   - settings.json が JSON として読めること、CLAUDE.md の行数、強調語(絶対・必ず・NEVER・CRITICAL など)が0であること
+   - settings.json が JSON として読めること、CLAUDE.md の行数、CLAUDE.md の強調語(絶対・必ず・NEVER・CRITICAL など)が0であること、~/.claude/docs/ に4つの文書があること
    - measure_tokens.sh をもう一度実行し、適用前後の読み込みトークン数を並べる
    - 退避先と元に戻す方法を伝え、ほかに開いている Claude Code のセッションは開き直すよう私に伝える
 
